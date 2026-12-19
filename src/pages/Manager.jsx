@@ -539,6 +539,58 @@ Tu respuesta es súper importante para que podamos organizar cada detalle de la 
 ¡Te lo agradecemos muchísimo! ❤️`;
   };
 
+  // Re-confirmation for parties that said yes; day count is from the send day.
+  const buildReconfirmMessage = (guest) => {
+    const name = getGreetingName(guest);
+    const isPlural =
+      Boolean(guest.group_name) || (guest.companion_names || []).some(Boolean);
+    const today = new Date();
+    const startOfToday = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate()
+    );
+    const daysLeft = Math.round(
+      (new Date(2027, 0, 16) - startOfToday) / (1000 * 60 * 60 * 24)
+    );
+    const daysText = daysLeft === 1 ? "1 día" : `${daysLeft} días`;
+    const origin = window.location.origin;
+
+    if (isPlural) {
+      return `¡Holaaa, ${name}! 💌
+
+Les habla la Wedding Planner de Caro y Nico. ¡Faltan exactamente *${daysText}* para el matrimonio! 🗓️✨
+
+Antes que nada, queremos desearles una muy feliz Navidad y un próspero Año Nuevo. 🎄🥂
+
+Por las fiestas, vamos a cerrar la lista definitiva en los próximos días para irnos de vacaciones. 🏖️ Ustedes nos confirmaron que nos acompañarían 🥰, pero si algo cambió, les agradecemos mucho que nos lo hagan saber por este medio. Cada puesto que reservamos tiene un costo, así que saberlo a tiempo nos ayuda muchísimo. 🙏
+
+Recuerden que aquí pueden ver:
+
+📸 Fotos: ${origin}/fotos
+💬 Dejar mensajes: ${origin}/mensajes
+📋 Detalles de la boda: ${origin}/detalles
+
+¡Nos vemos ese día! ❤️`;
+    }
+
+    return `¡Holaaa, ${name}! 💌
+
+Te habla la Wedding Planner de Caro y Nico. ¡Faltan exactamente *${daysText}* para el matrimonio! 🗓️✨
+
+Antes que nada, queremos desearte una muy feliz Navidad y un próspero Año Nuevo. 🎄🥂
+
+Por las fiestas, vamos a cerrar la lista definitiva en los próximos días para irnos de vacaciones. 🏖️ Tú nos confirmaste que nos acompañarías 🥰, pero si algo cambió, te agradecemos mucho que nos lo hagas saber por este medio. Cada puesto que reservamos tiene un costo, así que saberlo a tiempo nos ayuda muchísimo. 🙏
+
+Recuerda que aquí puedes ver:
+
+📸 Fotos: ${origin}/fotos
+💬 Dejar mensajes: ${origin}/mensajes
+📋 Detalles de la boda: ${origin}/detalles
+
+¡Nos vemos ese día! ❤️`;
+  };
+
   const buildWhatsappLink = (guest, message) => {
     const digits = guest.phone ? guest.phone.replace(/\D/g, "") : "";
     const phoneParam = digits ? `phone=${digits}&` : "";
@@ -1111,6 +1163,23 @@ Tu respuesta es súper importante para que podamos organizar cada detalle de la 
                                         title="Recordarle que confirme asistencia"
                                       >
                                         ⏰ Generar recordatorio
+                                      </a>
+                                    </>
+                                  )}
+                                  {guest.attending === true && (
+                                    <>
+                                      <br />
+                                      <a
+                                        className={styles.messageButton}
+                                        href={buildWhatsappLink(
+                                          guest,
+                                          buildReconfirmMessage(guest)
+                                        )}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title="Reconfirmar asistencia"
+                                      >
+                                        🔁 Reconfirmar
                                       </a>
                                     </>
                                   )}
