@@ -591,6 +591,54 @@ Recuerda que aquí puedes ver:
 ¡Nos vemos ese día! ❤️`;
   };
 
+  // Optional virtual gift for parties that declined.
+  const buildDeclinedMessage = (guest) => {
+    const name = getGreetingName(guest);
+    const isPlural =
+      Boolean(guest.group_name) || (guest.companion_names || []).some(Boolean);
+    const paymentText = `por:
+
+🇨🇴 Bre-B: carolinagarciatrujillo12@gmail.com
+🌎 PayPal: https://paypal.me/nicorema`;
+    const origin = window.location.origin;
+
+    if (isPlural) {
+      return `¡Holaaa, ${name}! 💌
+
+Les habla la Wedding Planner de Caro y Nico. Vimos que no podrán acompañarnos el 16 de enero y, aunque los vamos a extrañar muchísimo, entendemos perfectamente. ❤️
+
+Esperamos que hayan pasado unas muy felices fiestas y les deseamos un próspero 2027. 🎄🥂
+
+Igual queremos que se sientan parte de este día. En la página pueden ver las fotos y dejarles un mensaje a Caro y Nico:
+
+📸 Fotos: ${origin}/fotos
+💬 Dejar mensajes: ${origin}/mensajes
+
+Como varias personas nos han preguntado cómo tener un detalle con ellos a la distancia, habilitamos una *lluvia de sobres virtual* 💌✨. Es completamente opcional. Si les nace, pueden hacerlo ${paymentText}
+
+De verdad no es necesario: su cariño ya es el mejor regalo. 🥰
+
+¡Un abrazo grande!`;
+    }
+
+    return `¡Holaaa, ${name}! 💌
+
+Te habla la Wedding Planner de Caro y Nico. Vimos que no podrás acompañarnos el 16 de enero y, aunque te vamos a extrañar muchísimo, entendemos perfectamente. ❤️
+
+Esperamos que hayas pasado unas muy felices fiestas y te deseamos un próspero 2027. 🎄🥂
+
+Igual queremos que te sientas parte de este día. En la página puedes ver las fotos y dejarles un mensaje a Caro y Nico:
+
+📸 Fotos: ${origin}/fotos
+💬 Dejar mensajes: ${origin}/mensajes
+
+Como varias personas nos han preguntado cómo tener un detalle con ellos a la distancia, habilitamos una *lluvia de sobres virtual* 💌✨. Es completamente opcional. Si te nace, puedes hacerlo ${paymentText}
+
+De verdad no es necesario: tu cariño ya es el mejor regalo. 🥰
+
+¡Un abrazo grande!`;
+  };
+
   const buildWhatsappLink = (guest, message) => {
     const digits = guest.phone ? guest.phone.replace(/\D/g, "") : "";
     const phoneParam = digits ? `phone=${digits}&` : "";
@@ -1180,6 +1228,23 @@ Recuerda que aquí puedes ver:
                                         title="Reconfirmar asistencia"
                                       >
                                         🔁 Reconfirmar
+                                      </a>
+                                    </>
+                                  )}
+                                  {guest.attending === false && (
+                                    <>
+                                      <br />
+                                      <a
+                                        className={styles.messageButton}
+                                        href={buildWhatsappLink(
+                                          guest,
+                                          buildDeclinedMessage(guest)
+                                        )}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title="Mensaje de lluvia de sobres"
+                                      >
+                                        💌 Limosna
                                       </a>
                                     </>
                                   )}
